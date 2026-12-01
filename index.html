@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1689e8">
+  <meta name="description" content="레츠고! 레전드! 최애 동료 월드컵">
+  <title>레츠고! 레전드! 최애 동료 월드컵</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section id="homeScreen" class="screen home-screen">
+      <div class="sky-glow"></div>
+      <header class="game-title" aria-label="레츠고 레전드 최애 동료 월드컵">
+        <div class="logo-star">★</div>
+        <div class="logo-ribbon"><span>레츠고</span><strong>레전드!</strong></div>
+        <div class="event-ribbon"><span>👑</span> 최애 동료 월드컵 <span>👑</span></div>
+        <p class="subtitle">당신의 마음속 최고의 동료는 누구인가요?</p>
+      </header>
+
+      <section class="hero-scene" aria-label="판타지 동료 캐릭터">
+        <div class="castle">🏰</div>
+        <div class="sun-rays"></div>
+        <div class="trophy">🏆</div>
+        <div class="egg">🥚<span class="egg-buddy">🐲</span></div>
+        <div class="buddy buddy-fairy">🧚</div>
+        <div class="buddy buddy-knight">🛡️</div>
+        <div class="buddy buddy-cat">🐈‍⬛</div>
+        <div class="buddy buddy-unicorn">🦄</div>
+        <div class="buddy buddy-slime">🟢</div>
+        <div class="buddy buddy-fox">🦊</div>
+        <div class="buddy buddy-bear">🐻</div>
+        <div class="buddy buddy-star">⭐</div>
+        <div class="buddy buddy-penguin">🐧</div>
+        <div class="flower flower-one">🌼</div>
+        <div class="flower flower-two">🌸</div>
+        <div class="hill"></div>
+      </section>
+
+      <section class="participant-panel fantasy-panel">
+        <div class="panel-label"><span>👑</span> 누적 월드컵 참여자</div>
+        <div class="participant-number"><span id="participantCount">1,258</span><small>명</small></div>
+        <p class="demo-note">※ 시연용 표시 수치이며 실제 참여 데이터가 아닙니다.</p>
+      </section>
+
+      <section class="rewards-panel fantasy-panel">
+        <div class="rewards-heading">🎁 전체 보상 달성 현황</div>
+        <div class="reward-grid">
+          <article class="reward-item" data-target="500">
+            <strong>500명 달성</strong>
+            <div class="reward-complete" id="rewardStatus500">🏅 달성 완료!</div>
+            <div class="reward-track"><span id="rewardBar500"></span></div>
+            <small id="rewardPercent500">100%</small>
+          </article>
+          <article class="reward-item" data-target="1000">
+            <strong>1,000명 달성</strong>
+            <div class="reward-complete" id="rewardStatus1000">🏅 달성 완료!</div>
+            <div class="reward-track"><span id="rewardBar1000"></span></div>
+            <small id="rewardPercent1000">100%</small>
+          </article>
+          <article class="reward-item" data-target="2000">
+            <strong>2,000명 달성</strong>
+            <div class="reward-percent" id="rewardPercent2000">62.9%</div>
+            <div class="reward-track"><span id="rewardBar2000"></span></div>
+            <small id="rewardStatus2000">742명 남음</small>
+          </article>
+          <article class="reward-item" data-target="3000">
+            <strong>3,000명 달성</strong>
+            <div class="reward-percent" id="rewardPercent3000">41.9%</div>
+            <div class="reward-track"><span id="rewardBar3000"></span></div>
+            <small id="rewardStatus3000">1,742명 남음</small>
+          </article>
+        </div>
+      </section>
+
+      <p class="next-goal" id="nextGoalMessage">🎁 다음 목표까지 742명 남았습니다!</p>
+      <button class="start-button" id="startBtn"><span>⭐</span> 월드컵 시작하기 <b>▶</b></button>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <header class="game-header">
+        <button class="back-button" id="homeBtn" aria-label="메인으로">←</button>
+        <div><span class="mini-logo">레츠고! 레전드!</span><h1>최애 동료 월드컵</h1></div>
+        <span class="round-chip" id="roundName">16강</span>
+      </header>
+      <div class="game-progress">
+        <div class="progress-copy"><span id="matchNumber">1 / 8</span><span>마음에 드는 동료를 선택하세요!</span></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </div>
+      <div class="versus-area">
+        <button class="choice-card" id="leftChoice">
+          <span class="choice-glow"></span><span class="choice-emoji" id="leftEmoji">🦊</span>
+          <strong id="leftName">불꽃 여우</strong><small>이 동료를 선택!</small>
+        </button>
+        <div class="versus-badge">VS</div>
+        <button class="choice-card" id="rightChoice">
+          <span class="choice-glow"></span><span class="choice-emoji" id="rightEmoji">🐻</span>
+          <strong id="rightName">숲속 곰돌이</strong><small>이 동료를 선택!</small>
+        </button>
+      </div>
+      <p class="game-tip">✨ 한 번 선택하면 다음 대결로 넘어갑니다.</p>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden">
+      <header class="game-header">
+        <button class="back-button" id="resultHomeBtn" aria-label="메인으로">←</button>
+        <div><span class="mini-logo">레츠고! 레전드!</span><h1>월드컵 최종 결과</h1></div>
+        <span class="round-chip">🏆 FINAL</span>
+      </header>
+      <div class="winner-card">
+        <div class="winner-crown">👑 최종 우승 동료 👑</div>
+        <div class="winner-emoji" id="winnerEmoji">🐲</div>
+        <h2 id="winnerName">꼬마 드래곤</h2>
+        <p>여러분의 선택으로 탄생한 최애 동료!</p>
+      </div>
+      <section class="ranking-panel">
+        <h2>🏅 최종 순위</h2>
+        <ol id="rankingList" class="ranking-list"></ol>
+      </section>
+      <button class="start-button restart-button" id="restartBtn">🔄 다시 월드컵 하기</button>
+      <button class="text-button" id="resultHomeTextBtn">메인 화면으로</button>
+    </section>
+
+    <footer class="site-footer">LET'S GO! LEGEND! · FAN EVENT DEMO</footer>
+  </main>
+</body>
+</html>
